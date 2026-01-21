@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: productpage
+  namespace: cdps-19
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: productpage
+  template:
+    metadata:
+      labels:
+        app: productpage
+    spec:
+      containers:
+        - name: productpage
+          image: cdps-productpage:g19
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 9080
+          env:
+            - name: TEAM_ID
+              value: "19"
